@@ -1,7 +1,7 @@
 # Test Plan: Search, Filter and Sort (Release 2.4)
 
 **Status:** Draft, Day 18
-**Author:** [your name]
+**Author:** Stephen Mbugua
 **Product under test:** Toolshop, UI at practicesoftwaretesting.com and API at api.practicesoftwaretesting.com
 
 ## 1. Scope
