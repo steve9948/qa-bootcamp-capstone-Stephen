@@ -18,7 +18,7 @@
 | All High- and Medium-impact scenarios verified (`S2`–`S13`, `S17`–`S20`) | **Not met** | Skipped within the release timebox; risk documented for business acceptance. |
 | Live environment confirmed as Release 2.4 (`A1`) | **Not met** | Still awaiting Product Owner confirmation; all conclusions remain conditional on `A1`. |
 
-## What We Tested (and Why)
+## What I Tested (and Why)
 
 We prioritized the highest-risk behaviors backed by confirmed Product Owner rules (`PO1`–`PO10`) and risk rankings in `docs/test-plan.md`:
 
@@ -28,12 +28,12 @@ We prioritized the highest-risk behaviors backed by confirmed Product Owner rule
 - **API boundary & contract checks (`S15`, `S16` — Risk 10):** Verified via both manual `curl` and Playwright API specs that out-of-range pagination (`S16`) returns clean empty data without `5xx`, and tracked missing-`q` contract behavior (`S15`) with `test.fail()`.
 - **Application smoke check (`smoke.spec.ts`):** Confirmed the home page loads cleanly.
 
-## What We Found
+## What I Found
 
 - **Verified working:** Core search matching, case/substring/whitespace rules, cross-page price sorting, out-of-range pagination, and edge-character UI safety passed cleanly (`13 passed` in Playwright and green in GitHub Actions CI).
 - **Known defect (`DEF-01` / `A15` — `S15`):** Calling `GET /products/search` without `q` returns HTTP/2 `200` with `data: []` (`total: 0`) rather than a `4xx` client error. No `5xx` server error occurs, and the issue is logged in `docs/defects.md` and tracked via `test.fail()` in `tests/s15-s16-api-contracts.spec.ts`.
 
-## What We Didn't Test (and Accepted Risk)
+## What I Didn't Test (and Accepted Risk)
 
 - **Combined search + category/brand/price filter UI workflows (`S2`, `S4`–`S10`, `S13`, `S17`, `S20`):** Skipped in this iteration. If released now, the business accepts the risk of UI/API count discrepancies when multiple filters combine, price-slider boundary edge cases (`1–100` label vs. `200` range), or selected sort order not carrying into a new search (`A4`).
 - **Catalog state, description search, and timing checks (`S11`, `S12`, `S18`, `S19`):** Out-of-stock badges (`A8`), description-only search (`A7`), empty search (`PO3`), and the 2-second response threshold (`PO10`, `A17`) were not executed.
