@@ -152,3 +152,12 @@ My recommendation depends on assumption A1. If the release build cannot be confi
 - [ ] Compare the assumptions with the Product Owner's answers (tomorrow)
 - [ ] Update scenario sources where an answer replaces an assumption
 - [ ] Run the scenarios and record the results
+## How AI Was Used
+
+- **Test architecture & Playwright structure:** Used AI assistance to organize and refine split Playwright UI/API specs (`tests/s1-s21-s22-search.spec.ts`, `tests/s14-special-chars.spec.ts`, `tests/s15-s16-api-contracts.spec.ts`, `tests/s23-whitespace-search.spec.ts`, `tests/s24-price-sort-api.spec.ts`, `tests/smoke.spec.ts`) and page-object helpers (`pages/search.page.ts`).
+- **Documentation & release artifacts:** Used AI to structure updates to `README.md`, `docs/test-plan.md`, `docs/defects.md` (`DEF-01` / `A15`), and `docs/release-recommendation.md`, as well as handover pacing notes.
+
+## Verification & Human Judgment
+
+- Every automated test, manual `curl` check, defect observation, and CI result was executed, inspected, and verified directly by me before being recorded as evidence.
+- All release criteria, risk rankings, and the conditional **Ship with known risks** recommendation reflect my own testing evidence and engineering judgment.
